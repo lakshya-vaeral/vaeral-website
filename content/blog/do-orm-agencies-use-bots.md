@@ -43,7 +43,7 @@ faqs:
 
 The argument against manipulation here is mechanical, not moral. It does not work for long, and the failure is worse than the problem it was hired to solve.
 
-## What the platforms actually prohibit
+## What do the platforms actually prohibit?
 
 The rules are narrower than most brands assume, and the distinction matters.
 
@@ -53,7 +53,7 @@ On Quora the bar is stated directly: [a user should disclose any relevant affili
 
 So the line is disclosure, not participation. Agencies that operate fake accounts are not working around a rule that bans them from the platform. They are breaking a rule they did not need to break.
 
-## Why it backfires
+## Why do bots and fake accounts backfire?
 
 **Enforcement is retroactive and total.** When an account is removed, everything it ever posted goes with it, including the contributions that were genuinely useful. A brand that built visibility across fifty answers loses fifty answers, not the one that triggered the review.
 
@@ -63,7 +63,7 @@ So the line is disclosure, not participation. Agencies that operate fake account
 
 **And the record outlives the agency.** When this surfaces, it surfaces as a story about the brand. The agency is a footnote in it.
 
-## What legitimate work looks like
+## What does legitimate ORM work look like?
 
 It is slower and less impressive to describe.
 
@@ -74,7 +74,7 @@ It is slower and less impressive to describe.
 
 Our position on review acquisition specifically is set out on the [review and response management page](/services/review-management), which is the right place for it.
 
-## How to vet any agency, including us
+## How do you vet an agency, including us?
 
 Four questions. They are cheap to ask and hard to answer falsely.
 
@@ -88,7 +88,7 @@ Four questions. They are cheap to ask and hard to answer falsely.
 
 Apply these to us too. That is the point of writing them down.
 
-## The honest limitation
+## What is the downside of doing it legitimately?
 
 This approach is slower. It does not produce a chart that bends upward in week two, and for a genuinely bad product it does not produce much at all, because the complaints are accurate and the fix is not a communications fix.
 

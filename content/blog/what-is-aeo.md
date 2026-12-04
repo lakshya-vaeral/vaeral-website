@@ -83,7 +83,7 @@ The formats most useful for answer extraction are:
 
 Format is not the whole story. In [Ahrefs' September 2026 ranking of the most-cited domains in AI Overviews](https://ahrefs.com/blog/most-cited-domains-ai-overviews/), YouTube led on a 22.9% mention share and Quora was sixth on 4.7%, each measured against the combined citations of the top 50 sources. Platforms where real people answer questions are quoted heavily, which is a point about where the answer sits as much as how it is written. We cover that in detail in [why Quora answers get cited by AI search engines](/blog/quora-ai-citations).
 
-## What does not work
+## What does not work in AEO?
 
 Worth saying plainly, because a lot of AEO advice sells it.
 

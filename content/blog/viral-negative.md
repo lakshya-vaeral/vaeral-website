@@ -25,7 +25,7 @@ faqs:
 
 **When a negative Reddit thread goes viral, move fast but do not panic.** Verify the claim before responding, decide whether a public reply will help or inflame, engage the wider community rather than only the original poster, fix the underlying issue, and then manage the search fallout: a viral thread often outranks your own site for months. Each step is covered in order below.
 
-## Why a Reddit thread outlasts every other platform
+## Why does a Reddit thread outlast every other platform?
 
 Reddit users are sceptical of brands by default. The platform has a strong anti-marketing culture and a corporate voice is spotted immediately.
 
@@ -37,7 +37,7 @@ That matters because citation no longer depends on ranking. [Ahrefs' March 2026 
 
 So a viral thread is now two problems: a search result a person might click, and a source a machine might summarise.
 
-## Step 1: Move fast, but do not panic
+## Step 1: How fast should you move?
 
 The first six to twelve hours matter most. That is when the post gains momentum, gets cross-posted, and is picked up by screenshot accounts elsewhere.
 
@@ -45,7 +45,7 @@ Get three people in a room. Someone from PR or comms, someone from support who c
 
 Then read before acting. The original post twice, and the top fifty comments. You are looking for three things: what the real complaint is, what people are speculating about that is wrong, and whether a moderator or a trusted long-standing account has already weighed in.
 
-## Step 2: Verify the claim before you respond
+## Step 2: Is the claim actually true?
 
 This is where brands most often damage themselves. They apologise publicly within the hour, and later discover the account exaggerated, omitted the decisive detail, or was never a customer.
 
@@ -53,7 +53,7 @@ Pull the order ID, the account record, the interaction logs. If the post is anon
 
 None of this requires silence. "We are looking into this now and will come back with specifics" buys hours without conceding a version of events you have not verified.
 
-## Step 3: Decide whether to respond publicly
+## Step 3: Should you respond publicly?
 
 Not every viral post needs a public reply. A fast corporate response is sometimes the thing that turns a complaint into a story.
 
@@ -63,7 +63,7 @@ Not every viral post needs a public reply. A fast corporate response is sometime
 
 If you do respond, it comes from a person, not a logo. A named employee, stating their role, writing like a human. No "we value our customers". Acknowledge the specific thing that went wrong, say what happens next, and give a date.
 
-## Step 4: Engage the community, not just the original poster
+## Step 4: Should you reply only to the original poster?
 
 A viral post stops being one complaint within hours. It becomes a thread where other people add their own experiences, and those comments are what a reader actually scrolls.
 
@@ -71,7 +71,7 @@ Work the top comments. Answer the legitimate ones, including the ones that raise
 
 Never paste the same reply twice. People compare comments across a thread, and identical responses are treated as proof that nobody is really reading.
 
-## Step 5: Fix the underlying issue
+## Step 5: Have you fixed the underlying issue?
 
 Most ORM advice stops at the response. The response is the surface.
 
@@ -79,7 +79,7 @@ If the complaint was delivery, that goes to operations. If it was a defect, it g
 
 Document it internally: what went wrong, what you said, what you changed, and what worked. That document is the playbook for the next one.
 
-## Step 6: Manage the search aftermath
+## Step 6: What happens in search afterwards?
 
 The thread keeps ranking after the conversation dies. You generally cannot have it removed, and should not try when it breaks no rule.
 
@@ -87,7 +87,7 @@ What works is displacement: giving the query a better destination. Publish the p
 
 This is slow. It is measured in months, and anyone offering it in days is describing either removal they cannot deliver or manipulation you do not want.
 
-## What never to do
+## What should you never do?
 
 **Do not mass downvote.** [Reddit's rules](https://redditinc.com/policies/reddit-rules) bar "disruptive behaviors (including content manipulation)". It is detectable, and enforcement can reach the brand's domain rather than just the accounts.
 
@@ -97,7 +97,7 @@ This is slow. It is measured in months, and anyone offering it in days is descri
 
 We set out our own limits, and four questions worth asking any provider, in [do reputation agencies use bots and fake accounts?](/blog/do-orm-agencies-use-bots)
 
-## The part people underestimate
+## Can a brand come out of a viral thread better off?
 
 A well-handled thread can end better than it started. Reddit is unusually willing to update its view of a company that turns up, answers plainly, and fixes the thing. That is close to the only place online where a public complaint reliably converts into public credit.
 

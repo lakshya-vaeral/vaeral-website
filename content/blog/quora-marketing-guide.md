@@ -40,7 +40,7 @@ faqs:
 
 It is also worth more than it used to be. In [Ahrefs' September 2026 analysis](https://ahrefs.com/blog/most-cited-domains-ai-overviews/), Quora is the sixth most-cited domain in Google AI Overviews, so a good answer can now be quoted somewhere you never posted it.
 
-## Step one: set the credential, once
+## Step one: how do you set up your credential?
 
 Before writing anything, set the credential that appears beside your answers.
 
@@ -48,7 +48,7 @@ Quora's rule is that [a user should disclose any relevant affiliations explicitl
 
 People respond better to a disclosed insider than to a vague expert. The person asking whether a product handles their edge case would rather hear from someone who builds it.
 
-## Step two: find questions that already have an audience
+## Step two: which questions should you answer?
 
 The instinct is to search your keywords. Search the question instead, phrased the way a person would type it at eleven at night when something has gone wrong.
 
@@ -58,7 +58,7 @@ Filter what you find on three things:
 2. **Can you answer it better than what is there?** If the top answer is genuinely good, pick another question.
 3. **Would answering it be useful without mentioning your company?** If the honest answer never arrives anywhere near your product, you are not the right person to answer it.
 
-## Step three: write the answer first, the marketing never
+## Step three: how should you write the answer?
 
 Open with the answer in the first two sentences. No throat-clearing, no "great question", no scene-setting. The reader is deciding in about four seconds whether to keep reading, and so is any engine deciding whether this block of text is worth extracting.
 
@@ -66,13 +66,13 @@ Then support it: the specifics, the exception, the thing people get wrong. Concr
 
 Mention your company only where it is the honest answer to the question asked, and say that you work there. If the answer works without the mention, leave it out.
 
-## Step four: do not lean on the link
+## Step four: should you link to your website?
 
 Self-promotion that is not part of a direct and helpful response is not permitted, and answers that depend on an external site can be collapsed as promotional. Affiliate links are not allowed at all.
 
 The practical test: delete the link and reread the answer. If it no longer says anything, the answer was an advertisement with a paragraph in front of it.
 
-## What not to do
+## What should you avoid on Quora?
 
 **Do not run multiple accounts.** Vote rings and sockpuppets are against the rules and are detectable. Enforcement removes the account and everything attached to it, so the downside is losing every answer that was working.
 
@@ -82,7 +82,7 @@ The practical test: delete the link and reread the answer. If it no longer says 
 
 Our full position on what we will and will not do on the platform is on the [Quora Marketing service page](/services/quora-marketing).
 
-## What to expect
+## What results should you expect, and how do you measure them?
 
 Slow and cumulative. A good answer gains views for years rather than spiking and dying, which makes this a poor channel for a launch and a good one for a category you intend to be in for a long time.
 

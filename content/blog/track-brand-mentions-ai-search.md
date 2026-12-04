@@ -42,7 +42,7 @@ faqs:
 
 That is the honest starting position. What follows is what can still be measured.
 
-## What Search Console does and does not give you
+## What does Search Console show about AI search?
 
 Google includes its AI features in Search Console reporting. Per [Google's documentation](https://developers.google.com/search/docs/appearance/ai-features), these features are counted in the Performance report under the "Web" search type.
 
@@ -50,7 +50,7 @@ What you do not get is a breakdown. There is no dimension that isolates AI appea
 
 For ChatGPT and Perplexity there is no publisher reporting at all.
 
-## The three things you can actually measure
+## What can you actually measure?
 
 **1. Referral sessions.** Sessions arriving from a clicked citation carry a referrer. In Google Analytics, segment by source for `chatgpt.com`, `perplexity.ai`, `copilot.microsoft.com` and `gemini.google.com`.
 
@@ -66,7 +66,7 @@ The discipline that makes this worth doing is running the same prompts every tim
 
 **3. Which page gets cited.** When you are cited, note the URL. This is the most actionable number in the whole exercise, because it tells you which of your pages is extractable and which is not, and often the answer is not the page you would have guessed.
 
-## What no tool can tell you
+## What can no tool tell you?
 
 Be clear about the ceiling before you buy anything.
 
@@ -76,7 +76,7 @@ Be clear about the ceiling before you buy anything.
 
 Several vendors sell "AI visibility tracking". What they are doing is the prompt testing described above, automated and at scale. That is genuinely useful and worth paying for if the volume justifies it. It is not privileged access to anything, and no vendor has a feed from OpenAI or Google.
 
-## How to read the numbers without fooling yourself
+## How should you read the numbers?
 
 Expect small, noisy figures for a long time. A brand with modest search demand may see a handful of AI referrals a month, and that can still be the most qualified traffic it gets.
 
@@ -84,7 +84,7 @@ Two failure modes to avoid. The first is treating a single bad answer as a crisi
 
 If the answers about you are wrong rather than absent, that is a different problem with a different fix, closer to [brand search result management](/services/brand-search-results) than to measurement.
 
-## Where the effort actually goes
+## Where should the effort actually go?
 
 Measurement tells you where you stand. It does not move anything.
 

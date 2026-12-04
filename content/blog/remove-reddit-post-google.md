@@ -59,7 +59,7 @@ A small share of negative posts cross a legal line: false statements of fact pre
 
 A legal threat posted in the thread itself almost always backfires. It reads as an attempt to silence criticism and gives the thread a second wave of attention. If you go the legal route, go through the platform and your lawyer, not the comments.
 
-## Step 3: the post is gone, but Google still shows it
+## Step 3: what if the post is gone but Google still shows it?
 
 When a post is deleted by its author or removed by moderators, Google keeps showing its last crawled version until it visits the page again. You do not have to wait. Google's [Refresh Outdated Content tool](https://support.google.com/webmasters/answer/7041154) lets anyone ask for a result to be updated when the page no longer exists or has changed significantly. If the page is still live but changed, Google asks for one or two words that appeared in the old snippet and are no longer on the page, removes that snippet and refreshes the result on its next crawl.
 
@@ -73,7 +73,7 @@ Reply when the complaint is specific, the thread is recent and you can point to 
 
 Do not reply when the thread is old and quiet. A fresh comment can bring it back to life for the community and for Google. The full playbook for a thread that is still spreading is in [what to do when a negative Reddit post goes viral](/blog/viral-negative), and our [Comment Management service](/services/comment-management) handles the replies and monitoring across platforms.
 
-## Step 5: displace it with better results
+## Step 5: how do you push it down with better results?
 
 Displacement means publishing credible, relevant content that earns stronger positions for the queries where the thread ranks, until it sits below page one, where few searchers look.
 

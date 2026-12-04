@@ -22,6 +22,7 @@ reviews.
 
 ## Services
 
+- [All services](https://www.vaeral.com/services)
 - [AI Search Visibility (Answer Engine Optimisation)](https://www.vaeral.com/services/ai-search-visibility): ChatGPT, Perplexity and AI Overviews recommend brands they can resolve and cite.
 - [App Download and Product Signup Growth](https://www.vaeral.com/services/app-store-growth): People decide whether to install before they reach your store page.
 - [Brand Search Result and Autocomplete Management](https://www.vaeral.com/services/brand-search-results): What Google shows for your brand name is editable, not fixed.
@@ -37,6 +38,7 @@ reviews.
 
 Client work is described by sector rather than by name.
 
+- [All case studies](https://www.vaeral.com/casestudies)
 - [How We Helped a B2B Fintech Platform Recover From a Public API Outage](https://www.vaeral.com/b2b-fintech-platform): This B2B fintech platform offered embedded lending and payment infrastructure to mid-size Indian businesses.
 - [How We Helped India's Most Recognised Holiday Membership Brand Change Its Image Online](https://www.vaeral.com/holiday-membership): This brand carried decades of family-vacation recall and a vast resort network.
 - [From 3.6★ to 4.8★: How We Helped an On-Demand Services App Recover from a Coordinated Review Attack](https://www.vaeral.com/on-demand-services-app): The app was performing well operationally, but its Play Store reputation was under pressure: in a short period it saw a sudden surge in low-star reviews.
@@ -71,6 +73,7 @@ Vaeral works with D2C brands, SaaS companies, fintech platforms, e-commerce busi
 - Contact: contact@vaeral.com
 - LinkedIn: https://www.linkedin.com/company/vaeral/
 - Instagram: https://www.instagram.com/vaeral.media_
+- [Homepage](https://www.vaeral.com/)
 - [About Vaeral](https://www.vaeral.com/about)
 
 ## Blog

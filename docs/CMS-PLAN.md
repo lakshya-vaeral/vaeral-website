@@ -614,6 +614,10 @@ What changed once the CMS was live, by theme. Commit messages carry the measurem
   request a malformed `favicon.png…` srcset; the footer LinkedIn and Instagram icons have names;
   three over- or under-length descriptions. Open items in §9. A post's `updated:` date now moves its sitemap
   lastmod (it already set the schema's dateModified), so a real revision tells Google to recrawl.
+- **GEO fixes (2026-12-04):** the 2026-12-04 SEO/GEO audit found only 3 of the 11 posts used
+  question headings, which AI answers quote most readily, and `llms.txt` left out the homepage,
+  `/services` and `/casestudies`. 48 statement headings across the posts were reworded as the
+  question each section answers (body copy untouched), and `llms.txt` now lists all 33 sitemap URLs.
 - **Operations:** the Google API tooling moved out of the repo (`49500f1`, 2026-10-07);
   `npm run deploy` now verifies and pings IndexNow (`11ee17d`).
 - **Process:** one PR per feature until 2026-08-31, then direct commits to `main`; most commits

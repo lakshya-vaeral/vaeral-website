@@ -38,7 +38,7 @@ faqs:
 
 **More than a third of the pages cited in Google AI Overviews do not rank in the top 100 for the query they are cited on.** Source selection and ranking have come apart, and that changes what is worth doing about it.
 
-## What the citation distribution actually looks like
+## How often do AI Overviews cite pages that rank in the top 10?
 
 [Ahrefs analysed 863,000 search results pages and four million AI Overview URLs in March 2026](https://ahrefs.com/blog/ai-overview-citations-top-10), comparing each cited URL against the organic results for the same query. Of the pages cited, 37.1% ranked in the organic top ten, 26.2% ranked somewhere between 11 and 100, and 36.7% did not rank in the top 100 at all, against a top-ten figure of 76% in its previous analysis.
 
@@ -46,13 +46,13 @@ The link between ranking and being quoted has weakened considerably in about a y
 
 Two readings follow, and both matter. Holding position three no longer reserves you a place in the answer above it. And a page that ranks nowhere can still be quoted, which is the opening for sites that cannot realistically outrank an incumbent.
 
-## Which domains get cited
+## Which domains do AI Overviews cite most?
 
 [Ahrefs' September 2026 ranking of the most-cited domains](https://ahrefs.com/blog/most-cited-domains-ai-overviews/), across more than three million US queries, is topped by YouTube on a 22.9% mention share, with Quora sixth on 4.7%. Ahrefs measures mention share against the combined citations of the top 50 sources, not against every citation.
 
 The pattern is that platforms where identifiable people answer questions are quoted out of all proportion to a single company website. That is partly a format effect and partly a corroboration effect, and we cover the Quora case in [why Quora answers get cited by AI search engines](/blog/quora-ai-citations).
 
-## The control most sites get wrong
+## Which crawler control do most sites get wrong?
 
 If you want to limit how your content is used, the important thing is to block the right agent. Two are routinely confused, and the consequences run in opposite directions.
 
@@ -65,17 +65,17 @@ So:
 
 A site that blocked `Google-Extended` believing it had opted out of AI Overviews has opted out of something else entirely, while remaining fully eligible for the feature it meant to leave. This is the same class of error as [blocking GPTBot and expecting to disappear from ChatGPT](/blog/how-to-get-cited-by-chatgpt), where the citation crawler is a different agent again.
 
-## If you genuinely want out
+## How do you keep your content out of AI Overviews?
 
 There is no AI-specific opt-out file. Google directs site owners to the ordinary preview controls: `nosnippet`, `data-nosnippet` and `max-snippet` limit what can be shown from a page, and `noindex` removes it from Search.
 
 The catch is that these are not AI-specific either. Suppressing the preview suppresses your ordinary search snippet along with it. For most commercial sites that trade is worse than the thing it prevents.
 
-## What you do not need
+## Do you need llms.txt or special markup for AI Overviews?
 
 Google's guidance is explicit that "you don't need to create new machine readable files, AI text files, or markup to appear in these features". A missing `llms.txt` is not the reason you are not being cited, whatever an audit told you. The broader version of this argument is in [what is Answer Engine Optimisation](/blog/what-is-aeo).
 
-## What actually moves it
+## What actually gets a page cited in AI Overviews?
 
 Since ranking explains well under half of citations, the levers that remain are the unglamorous ones: a direct answer placed where it can be extracted, claims specific enough to be worth quoting, and independent sources that corroborate what your own site says about you.
 

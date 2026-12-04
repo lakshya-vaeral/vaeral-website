@@ -42,7 +42,7 @@ faqs:
 
 Getting this backwards has a specific cost: you intend to opt out of AI training, and you accidentally opt out of being recommended to buyers.
 
-## The four OpenAI crawlers, and what each one governs
+## What do the four OpenAI crawlers each control?
 
 Per [OpenAI's own crawler documentation](https://developers.openai.com/api/docs/bots):
 
@@ -57,7 +57,7 @@ The documentation is explicit that "each setting is independent of the others". 
 
 One honest caveat, because the distinction is often sold as cleaner than it is. OpenAI does not state that `OAI-SearchBot` content is excluded from training. It notes that where both are allowed, results from one crawl may serve both purposes. The settings are independent permissions, not a guaranteed wall.
 
-## Step one: check what you are actually blocking
+## Step one: what are you actually blocking?
 
 Open `yourdomain.com/robots.txt` and look for the two user agents by name.
 
@@ -75,7 +75,7 @@ Disallow: /
 
 That says: cite me, do not train on me. Whether you want the second line is a licensing decision, not a visibility one, and it is yours to make.
 
-## Step two: be extractable once you are reachable
+## Step two: is your page easy to quote once it is reachable?
 
 Access only gets the page read. What gets it quoted is the same structure that serves any answer engine:
 
@@ -86,7 +86,7 @@ Access only gets the page read. What gets it quoted is the same structure that s
 
 This is ordinary [Answer Engine Optimisation](/blog/what-is-aeo) rather than anything ChatGPT-specific, which is the point. Google's position is that optimising for generative search is still SEO, and the same holds here.
 
-## Step three: be corroborated somewhere else
+## Step three: do other sources back you up?
 
 A model assembling an answer about your company weighs whether independent sources agree. One website asserting something about itself is the weakest possible evidence, however well marked up.
 
@@ -94,7 +94,7 @@ This is why community platforms matter out of proportion to their traffic. In [A
 
 Off-site corroboration is the slow part and usually the real constraint. It is the bulk of what our [AI Search Visibility service](/services/ai-search-visibility) actually does.
 
-## What you cannot control
+## What is outside your control?
 
 You can make a page reachable, extractable and corroborated. You cannot make a model choose it.
 

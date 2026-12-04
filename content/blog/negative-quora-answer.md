@@ -42,7 +42,7 @@ faqs:
 
 This is the same mechanic as [getting a negative Reddit post out of your search results](/blog/remove-reddit-post-google), with one significant difference: on Quora the answer order is contestable in a way a Reddit thread is not.
 
-## Why the Quora page ranks for your brand at all
+## Why does the Quora page rank for your brand at all?
 
 Two things stack. The question is usually phrased exactly as a worried buyer would search, often your company name plus "legit", "scam" or "worth it". And Quora is a strong domain, so a single thread can take a first-page position for a query your own site has no page for.
 
@@ -58,7 +58,7 @@ If it is a real customer with a bad experience, it breaks no rule. Reporting it 
 
 A factually false and damaging statement is a legal question rather than a moderation one. Take advice before sending anything that sounds like a threat, because a legal letter over an honest review is the single most reliable way to turn a small complaint into a large one.
 
-## What actually works
+## What actually works against a negative Quora answer?
 
 **Answer the question yourself, with your affiliation stated.** Quora's rule is that [a user should disclose any relevant affiliations explicitly in an answer or in the credential that appears with the answer](https://help.quora.com/hc/en-us/articles/360055133711-What-is-Quora-s-policy-on-disclosing-affiliations-in-answers). Write as the company, say so, and answer the actual question rather than defending yourself.
 
@@ -68,7 +68,7 @@ This works better than it sounds. A specific, non-defensive reply that acknowled
 
 **Give the query a better destination.** The underlying question, "is this company legitimate", deserves a page on your own site that answers it plainly. That is what [brand search result management](/services/brand-search-results) is for, and it addresses the root cause rather than the symptom.
 
-## What does not work
+## What does not work?
 
 **Vote manipulation and sockpuppet accounts.** They are against the rules, they are detectable, and enforcement takes the whole account with it, including every legitimate answer attached to it. The downside is not a warning, it is losing the asset you built.
 
@@ -76,7 +76,7 @@ This works better than it sounds. A specific, non-defensive reply that acknowled
 
 **Ignoring it.** Unlike a social post, these pages do not decay. A Quora question can rank for years and feed AI answers the entire time.
 
-## How long it takes
+## How long does it take?
 
 Months. Answer order shifts over weeks as engagement accumulates, and search results lag behind that. There is no mechanism that makes it fast.
 

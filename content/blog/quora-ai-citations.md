@@ -65,7 +65,7 @@ A service page has none of this. It is written to sell, it opens with positionin
 
 This is the same principle behind [Answer Engine Optimisation](/blog/what-is-aeo): the format of the content decides whether it can be extracted, separately from whether it deserves to be.
 
-## Where this actually helps
+## Where does Quora citation actually help?
 
 Two cases, and they are narrower than the opportunity usually gets described as.
 
@@ -75,7 +75,7 @@ Two cases, and they are narrower than the opportunity usually gets described as.
 
 What it does not do is build an asset. A citation on someone else's platform is a borrowed position.
 
-## What we will not do
+## What will Vaeral not do on Quora?
 
 Quora's own rule is that [a user should disclose any relevant affiliations explicitly in an answer or in the credential that appears with the answer](https://help.quora.com/hc/en-us/articles/360055133711-What-is-Quora-s-policy-on-disclosing-affiliations-in-answers). Writing about your own company without saying so breaks it.
 
@@ -83,7 +83,7 @@ So: no undisclosed answers, no sockpuppet accounts, no upvote rings. Not as a mo
 
 If you want this handled properly, that is what our [Quora Marketing service](/services/quora-marketing) does. For the broader problem of being present in AI answers across platforms, see [AI Search Visibility](/services/ai-search-visibility).
 
-## The honest summary
+## Is Quora worth it for AI visibility?
 
 Quora is cited often, and citation no longer depends on your own rankings. That makes it a real surface and a cheap one to test.
 
