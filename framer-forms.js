@@ -25,7 +25,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const FRAMER_SITE_CDN = 'https://framerusercontent.com/sites/5p7kq1Z1Vb5AjJ64xQUs96/';
+export const FRAMER_SITE_CDN = 'https://framerusercontent.com/sites/5p7kq1Z1Vb5AjJ64xQUs96/';
 const INERT_ACTION = '/api/contact';
 
 const FORM_CHUNKS = [
@@ -43,25 +43,32 @@ const FORM_CHUNKS = [
   },
 ];
 
+// A vendored chunk with its sibling imports pointed back at the CDN, so only the chunk itself is
+// ours. Also used for the page metadata chunks in build.js.
+export function readVendoredChunk(root, { file, siblings }, label) {
+  const from = path.join(root, 'vendor', 'framer', file);
+  if (!fs.existsSync(from)) throw new Error(`${label}: ${file} is not vendored`);
+  let src = fs.readFileSync(from, 'utf8');
+
+  let imports = 0;
+  src = src.replace(/from"\.\/([^"]+)"/g, (_, sibling) => {
+    imports++;
+    return `from"${FRAMER_SITE_CDN}${sibling}"`;
+  });
+  if (imports !== siblings) {
+    throw new Error(`${label}: ${file} expected ${siblings} sibling imports, found ${imports} — re-vendor it`);
+  }
+  if (src.includes('import("./') || src.includes('import(`./')) {
+    throw new Error(`${label}: ${file} gained a relative dynamic import — re-vendor it`);
+  }
+  return src;
+}
+
 // Writes our copies and returns the CDN-to-local mapping the pages need.
 export function buildFormChunks({ root, distAssets }) {
   const map = {};
   for (const chunk of FORM_CHUNKS) {
-    const from = path.join(root, 'vendor', 'framer', chunk.file);
-    if (!fs.existsSync(from)) throw new Error(`framer forms: ${chunk.file} is not vendored`);
-    let src = fs.readFileSync(from, 'utf8');
-
-    let imports = 0;
-    src = src.replace(/from"\.\/([^"]+)"/g, (_, file) => {
-      imports++;
-      return `from"${FRAMER_SITE_CDN}${file}"`;
-    });
-    if (imports !== chunk.siblings) {
-      throw new Error(`framer forms: ${chunk.file} expected ${chunk.siblings} sibling imports, found ${imports} — re-vendor it`);
-    }
-    if (src.includes('import("./') || src.includes('import(`./')) {
-      throw new Error(`framer forms: ${chunk.file} gained a relative dynamic import — re-vendor it`);
-    }
+    let src = readVendoredChunk(root, chunk, 'framer forms');
 
     const url = `https://api.framer.com/forms/v1/forms/${chunk.formId}/submit`;
     const hits = src.split(url).length - 1;

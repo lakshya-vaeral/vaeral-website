@@ -23,7 +23,7 @@ import { marked } from 'marked';
 import * as cheerio from 'cheerio';
 import * as schema from './schema.js';
 import { buildTeamWheelChunk, patchHomepageTeam } from './team-wheel.js';
-import { buildFormChunks, applyFormChunkMap, assertNoFramerForms } from './framer-forms.js';
+import { buildFormChunks, applyFormChunkMap, assertNoFramerForms, readVendoredChunk, FRAMER_SITE_CDN } from './framer-forms.js';
 
 const ROOT = process.cwd();
 const SITE = 'https://vaeral.com';
@@ -2564,8 +2564,9 @@ const NEWSLETTER_FORM_SCRIPT = `
 </script>
 `;
 
-// Set by buildFormChunks before any page is written; every page is pointed at our copies.
-let FORM_CHUNK_MAP = null;
+// Set by buildFormChunks and buildMetadataChunks before any page is written; every page is
+// pointed at our copies.
+let FRAMER_CHUNK_MAP = null;
 
 function writePage(dir, html) {
   fs.mkdirSync(dir, { recursive: true });
@@ -2573,8 +2574,8 @@ function writePage(dir, html) {
   // page, which breaks them everywhere except the homepage. Rewrite to absolute,
   // and re-assert at runtime since hydration reverts DOM changes.
   const patched = hasFramerNav(html) ? injectNavScript(patchNavHrefs(html)) : html;
-  if (!FORM_CHUNK_MAP) throw new Error('writePage ran before the Framer form chunks were built');
-  const noFramer = applyFormChunkMap(patched, FORM_CHUNK_MAP);
+  if (!FRAMER_CHUNK_MAP) throw new Error('writePage ran before the Framer chunks were built');
+  const noFramer = applyFormChunkMap(patched, FRAMER_CHUNK_MAP);
   const withForms = noFramer.includes('</body>')
     ? noFramer.replace('</body>', FORM_BUTTON_STYLES + CONTACT_FORM_SCRIPT + NEWSLETTER_FORM_SCRIPT + '</body>')
     : noFramer;
@@ -2781,8 +2782,8 @@ function nodeToAst($, el) {
   return [4, tag, attrs, ...kids];
 }
 
-function mdToFramerBody(markdown) {
-  const $ = cheerio.load(marked.parse(markdown || '')); // default decodeEntities -> real chars
+function htmlToFramerBody(html) {
+  const $ = cheerio.load(html); // default decodeEntities -> real chars
   const blocks = [];
   $('body').contents().each((_, el) => {
     const a = nodeToAst($, el);
@@ -2811,7 +2812,9 @@ function patchBlogHandover(html, a, body, hero) {
     arr[HANDOVER.DESCRIPTION] = a.description;
     arr[HANDOVER.DATE] = isoDate(a.date);
     arr[HANDOVER.READTIME] = readTimeLabel(a, body);
-    arr[HANDOVER.BODY] = mdToFramerBody(body);
+    // The FAQs too: hydration re-renders the body from this record, so anything served in the
+    // HTML but missing here disappears once the page loads (the FAQ section did, on every post).
+    arr[HANDOVER.BODY] = htmlToFramerBody(marked.parse(body || '') + faqHtml(a.faqs));
     // Cover image (so hydration doesn't re-assert the template post's hero photo).
     arr[HANDOVER.IMG_SRC] = hero.src;
     arr[HANDOVER.IMG_SRCSET] = hero.src; // single local file, no responsive variants
@@ -2820,6 +2823,34 @@ function patchBlogHandover(html, a, body, hero) {
     arr[HANDOVER.IMG_ALT] = hero.alt;
     return open + JSON.stringify(arr) + close;
   });
+}
+
+// --- page titles after hydration --------------------------------------------
+//
+// The homepage and blog posts still run Framer's runtime, which sets document.title from each
+// page's metadata chunk once it hydrates: the homepage's falls back to the Framer site name
+// ("Vaeral"), a post's to its CMS title, i.e. the H1. Both replaced the search title we serve.
+// Description and social tags come through untouched, so only the title is patched, to keep the
+// one the page was served with. Every page is a full load (disableSPARouting), so the served
+// <title> is always the current page's. Vendored and import-mapped like framer-forms.js.
+const METADATA_CHUNKS = [
+  { file: 'augiA20Il.CL0TixJs.mjs', siblings: 2, title: 'title:t(e,n).title||`Home`' },
+  { file: 'kjfCHu4TK.CjeM9uLl.mjs', siblings: 3, title: 'title:`${n===void 0?`{{pjmq7AgRu}}`:l(n)}`' },
+];
+
+function buildMetadataChunks({ root, distAssets }) {
+  const map = {};
+  for (const chunk of METADATA_CHUNKS) {
+    let src = readVendoredChunk(root, chunk, 'framer metadata');
+    const hits = src.split(chunk.title).length - 1;
+    if (hits !== 1) throw new Error(`framer metadata: ${chunk.file} expected its title once, found ${hits} — re-vendor it`);
+    src = src.replace(chunk.title, () => `title:document.title||${chunk.title.slice('title:'.length)}`);
+    const local = `/assets/framer/metadata-${chunk.file}`;
+    fs.mkdirSync(path.join(distAssets, 'framer'), { recursive: true });
+    fs.writeFileSync(path.join(distAssets, 'framer', `metadata-${chunk.file}`), src);
+    map[FRAMER_SITE_CDN + chunk.file] = local;
+  }
+  return map;
 }
 
 // --- tag chips (byte-exact Framer prototype, text swapped) -----------------
@@ -3136,6 +3167,12 @@ function buildStandardPage({ attributes: a }, { dir, breadcrumbParent, schemaTyp
 // FAQ answers come from frontmatter so the visible copy and the schema share one
 // source — two sources here would drift and eventually breach the policy above.
 function renderFaqs(faqs, presets = CASE_PRESETS) {
+  const html = faqHtml(faqs);
+  return html && restyle(html, presets, 'FAQ answers');
+}
+
+// Plain markup, shared by the served page (restyled above) and the blog hydration record.
+function faqHtml(faqs) {
   if (!faqs || !faqs.length) return '';
   const items = faqs
     .map(
@@ -3143,7 +3180,7 @@ function renderFaqs(faqs, presets = CASE_PRESETS) {
         `<h3>${escapeHtml(question)}</h3>\n<p>${escapeHtml(answer)}</p>`,
     )
     .join('\n');
-  return restyle(`<h2>Frequently asked questions</h2>\n${items}`, presets, 'FAQ answers');
+  return `<h2>Frequently asked questions</h2>\n${items}`;
 }
 
 function caseStudyCard(p) {
@@ -3932,7 +3969,10 @@ function main() {
     distAssets: DIST_ASSETS,
     patch: (src) => localizeDeletedImages(patchHomepageAlts(patchHomepageCopy(src, 'inChunk'), 'inChunk')),
   });
-  FORM_CHUNK_MAP = buildFormChunks({ root: ROOT, distAssets: DIST_ASSETS });
+  FRAMER_CHUNK_MAP = {
+    ...buildFormChunks({ root: ROOT, distAssets: DIST_ASSETS }),
+    ...buildMetadataChunks({ root: ROOT, distAssets: DIST_ASSETS }),
+  };
   console.log(`  ✓ team wheel chunk: ${teamMembers} members`);
 
   // Ship the Decap CMS editor (index.html + config.yml) so /admin is served.
@@ -4160,7 +4200,7 @@ function main() {
     indexHtml = patchHomepageCaseStudiesCta(indexHtml);
     indexHtml = patchHomepageServices(indexHtml, publishedServices);
     indexHtml = patchHomepageTeam(indexHtml);
-    indexHtml = applyFormChunkMap(indexHtml, FORM_CHUNK_MAP);
+    indexHtml = applyFormChunkMap(indexHtml, FRAMER_CHUNK_MAP);
     indexHtml = patchHomepageSeo(indexHtml);
     indexHtml = patchNavHrefs(indexHtml, { isHomepage: true });
     indexHtml = disableSPARouting(indexHtml, true);

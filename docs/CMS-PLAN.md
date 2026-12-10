@@ -618,6 +618,14 @@ What changed once the CMS was live, by theme. Commit messages carry the measurem
   question headings, which AI answers quote most readily, and `llms.txt` left out the homepage,
   `/services` and `/casestudies`. 48 statement headings across the posts were reworded as the
   question each section answers (body copy untouched), and `llms.txt` now lists all 33 sitemap URLs.
+- **Hydration fixes (2026-12-10):** two more things the HTML had right and the runtime undid. Every
+  post's FAQ section vanished on load, because `patchBlogHandover` wrote only the Markdown body into
+  the handover record; the FAQ markup now goes in too (`faqHtml`, shared with the served page).
+  And Framer's metadata chunks rewrote `document.title`: posts got their H1 instead of `seoTitle`,
+  the homepage got the Framer site name "Vaeral". Our copies of those two chunks
+  (`buildMetadataChunks`, vendored and import-mapped like the form chunks) keep the served title.
+  `scripts/render-check.mjs` now also fails when the hydrated title differs from the served one or
+  a served `<h2>` is gone after hydration.
 - **Operations:** the Google API tooling moved out of the repo (`49500f1`, 2026-10-07);
   `npm run deploy` now verifies and pings IndexNow (`11ee17d`).
 - **Process:** one PR per feature until 2026-08-31, then direct commits to `main`; most commits

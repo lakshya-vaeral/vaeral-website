@@ -153,6 +153,7 @@ const PROBE_SCRIPT = `
       var h=document.querySelector('h1');
       out.h1=h?h.textContent.replace(/\\s+/g,' ').trim():null;
       out.title=document.title;
+      out.h2=[].map.call(document.querySelectorAll('h2'),function(e){return e.textContent.replace(/\\s+/g,' ').trim();});
 
       // Content below the document's scroll height cannot be scrolled to — it is painted but
       // unreachable. This is how the footer disappeared: the export hard-coded the page root
@@ -260,8 +261,24 @@ async function probe(chrome, profile, target) {
 // The <h1> in the served HTML, entities decoded, for comparison against the hydrated one.
 function servedH1(html) {
   const m = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html);
-  if (!m) return null;
-  return m[1]
+  return m ? servedText(m[1]) : null;
+}
+
+// The <title> we served. Framer's runtime rewrites document.title from its CMS record, which is
+// how every blog post's search title silently turned into its H1 after hydration.
+function servedTitle(html) {
+  const m = /<title>([\s\S]*?)<\/title>/.exec(html);
+  return m ? servedText(m[1]) : null;
+}
+
+// Every <h2> we served. The blog's FAQ section shipped in the HTML and vanished on hydration
+// because the runtime re-renders the body from its own record; a missing heading catches that.
+function servedH2s(html) {
+  return [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => servedText(m[1])).filter(Boolean);
+}
+
+function servedText(fragment) {
+  return fragment
     .replace(/<[^>]*>/g, '')
     .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(+d))
     .replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -332,6 +349,14 @@ async function main() {
       const problems = [];
       if (expected && got !== expected) {
         problems.push(`hydrated h1 "${(got || 'NONE').slice(0, 46)}" != served h1 "${expected.slice(0, 46)}"`);
+      }
+      const title = servedTitle(servedHtml);
+      if (title && result.title !== title) {
+        problems.push(`hydrated title "${(result.title || 'NONE').slice(0, 46)}" != served title "${title.slice(0, 46)}"`);
+      }
+      const hydratedH2s = new Set(result.h2 || []);
+      for (const h2 of servedH2s(servedHtml).filter((t) => !hydratedH2s.has(t))) {
+        problems.push(`served h2 "${h2.slice(0, 46)}" is gone after hydration`);
       }
 
       // 2. Legibility: nothing in CMS content may render at near-zero contrast.
